@@ -1,0 +1,196 @@
+/* Music-print style styling - clean, minimal, professional */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background-color: #fafafa;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background-color: #fff;
+  border-bottom: 2px solid #1a1a1a;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: normal;
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+  color: #1a1a1a;
+}
+
+.controls {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.chord-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.chord-selector label {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.chord-selector select {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-family: 'Georgia', serif;
+  border: 1px solid #666;
+  background-color: #fff;
+  color: #1a1a1a;
+  border-radius: 2px;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.chord-selector select:hover {
+  border-color: #1a1a1a;
+}
+
+.chord-selector select:focus {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  user-select: none;
+}
+
+.toggle input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  accent-color: #1a1a1a;
+}
+
+.app-main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.no-chord {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Chord Grid - Responsive layout */
+.chord-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+
+/* Large screens: 2-4 diagrams per row */
+@media (min-width: 1200px) {
+  .chord-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .chord-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .chord-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small screens: 1-2 diagrams per row */
+@media (max-width: 599px) {
+  .chord-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .app-header {
+    padding: 1rem;
+  }
+  
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .app-main {
+    padding: 1rem;
+  }
+}
+
+/* Chord Diagram Styling */
+.chord-diagram-wrapper {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s;
+}
+
+.chord-diagram-wrapper:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.chord-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* SVG styling within chord diagrams */
+.chord-diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Ensure proper rendering of SVG elements */
+.chord-diagram line,
+.chord-diagram rect,
+.chord-diagram circle {
+  vector-effect: non-scaling-stroke;
+}
+
